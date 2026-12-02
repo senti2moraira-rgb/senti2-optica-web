@@ -2816,50 +2816,59 @@ h2 em {
 .franja-navidad a:hover .franja-navidad__cta { color: #f0c75e; }
 
 .navidad {
-  position: relative;
-  overflow: hidden;
-  color: var(--blanco);
-  padding: var(--espacio-xl) 0;
-  min-height: 680px;
-  padding-top: 220px;
-  display: flex;
-  align-items: flex-end;
-  background: #0f2f2c url("../img/navidad/tienda-navidad.webp") center 35% / cover no-repeat;
-}
-.navidad::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(10, 20, 25, 0) 0%, rgba(10, 20, 25, 0.1) 25%, rgba(10, 20, 25, 0.8) 52%, rgba(10, 20, 25, 0.94) 100%);
+  background: var(--marfil);
+  color: var(--carbon);
 }
 .navidad__rejilla {
-  position: relative;
-  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+  gap: 0;
+  padding-left: 0;
+  padding-right: 0;
+  max-width: var(--ancho-maximo);
 }
 .navidad__texto {
-  max-width: 760px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  padding: var(--espacio-xl) var(--espacio-l);
+  align-self: center;
 }
-.navidad .antetitulo { color: #f0c75e; }
+.navidad .antetitulo { color: #b8922e; }
 .navidad h2 {
-  color: var(--blanco);
+  color: var(--carbon);
   font-size: clamp(2.2rem, 4vw, 3.4rem);
   line-height: 1.05;
   margin: 0 0 var(--espacio-s);
 }
 .navidad h2 em {
   font-style: italic;
-  color: #f0c75e;
+  color: var(--turquesa-oscuro);
 }
 .navidad p {
-  max-width: 62ch;
+  max-width: 58ch;
   font-size: 1.1rem;
-  opacity: 0.95;
+  color: var(--gris);
 }
 .navidad .botones { margin-top: var(--espacio-m); }
+.navidad .boton--claro { background: var(--turquesa-oscuro); color: var(--blanco); }
+.navidad .boton--claro:hover { background: var(--turquesa); }
+.navidad .boton--borde-claro { border-color: var(--carbon); color: var(--carbon); }
+.navidad .boton--borde-claro:hover { background: var(--carbon); color: var(--blanco); }
+.navidad__foto {
+  margin: 0;
+  min-height: 480px;
+  max-height: 620px;
+}
+.navidad__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+}
 @media (max-width: 900px) {
-  .navidad { min-height: 640px; padding-top: 260px; background-image: url("../img/navidad/tienda-navidad-800.webp"); background-position: center 25%; }
+  .navidad__rejilla { grid-template-columns: 1fr; }
+  .navidad__foto { order: -1; min-height: 0; height: 360px; }
+  .navidad__texto { padding: var(--espacio-l) var(--espacio-s); }
 }
 @media (max-width: 900px) {
   .franja-navidad span:not(.franja-navidad__cta) { display: none; }
