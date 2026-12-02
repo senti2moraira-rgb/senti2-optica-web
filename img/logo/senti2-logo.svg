@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" role="img" aria-label="Senti2 Óptica">
-  <!-- Gafas redondas, como en el logotipo original de la óptica -->
-  <g fill="none" stroke="#1f1f1f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="35" cy="31" r="18"/>
-    <circle cx="85" cy="31" r="18"/>
-    <path d="M53 29 q7 -6 14 0"/>
-    <path d="M17 29 q-5 -1 -10 -3"/>
-    <path d="M103 29 q5 -1 10 -3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 208" role="img" aria-label="Senti2 Óptica">
+  <!-- Logotipo oficial: gafas redondas de trazo grueso (vectorizado a partir de LOGO GAFA.png) -->
+  <g fill="none" stroke="#1f1f1f" stroke-width="20">
+    <circle cx="125.5" cy="104" r="93.5"/>
+    <circle cx="385.5" cy="104" r="93.5"/>
+    <path d="M231 88 Q256 62 281 88"/>
+    <path d="M0 81 H26"/>
+    <path d="M486 81 H512"/>
   </g>
 </svg>
