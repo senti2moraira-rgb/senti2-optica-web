@@ -1,6 +1,11 @@
 {
   "trailingSlash": true,
   "redirects": [
+    { "source": "/cartier/", "destination": "/cartier.html", "permanent": false },
+    { "source": "/en/cartier/", "destination": "/en/cartier.html", "permanent": false },
+    { "source": "/de/cartier/", "destination": "/de/cartier.html", "permanent": false },
+    { "source": "/fr/cartier/", "destination": "/fr/cartier.html", "permanent": false },
+    { "source": "/nl/cartier/", "destination": "/nl/cartier.html", "permanent": false },
     {
       "source": "/index.html",
       "destination": "/",
