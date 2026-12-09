@@ -6,6 +6,11 @@
     { "source": "/de/cartier/", "destination": "/de/cartier.html", "permanent": false },
     { "source": "/fr/cartier/", "destination": "/fr/cartier.html", "permanent": false },
     { "source": "/nl/cartier/", "destination": "/nl/cartier.html", "permanent": false },
+    { "source": "/dita/", "destination": "/dita.html", "permanent": false },
+    { "source": "/en/dita/", "destination": "/en/dita.html", "permanent": false },
+    { "source": "/de/dita/", "destination": "/de/dita.html", "permanent": false },
+    { "source": "/fr/dita/", "destination": "/fr/dita.html", "permanent": false },
+    { "source": "/nl/dita/", "destination": "/nl/dita.html", "permanent": false },
     {
       "source": "/index.html",
       "destination": "/",
