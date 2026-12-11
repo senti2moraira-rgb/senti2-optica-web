@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Normalizar fotos</title>
+<style>body{font-family:sans-serif;padding:20px}li{margin:4px 0}.ok{color:green}.err{color:#b00}</style></head>
+<body><h1>Normalizar fotos → 1200×900 WebP fondo blanco</h1>
+<p>Lee <code>../img/_tmp-dita/lista.json</code> = [{"src":"img/_tmp-dita/x.jpg","dest":"img/productos/dita-x.webp"}]</p>
+<ol id="log"></ol>
+<script>
+const UMBRAL = 228, W = 1200, H = 900, CW = 960, CH = 630;
+const log = document.getElementById('log');
+function linea(t, cls){ const li=document.createElement('li'); li.textContent=t; if(cls) li.className=cls; log.appendChild(li); return li; }
+function cargar(src){ return new Promise((ok,ko)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>ko(new Error('no carga '+src)); im.src='../'+src+'?v='+Date.now(); }); }
+function recortar(im){
+  const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight;
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,c.width,c.height).data; let x0=c.width,y0=c.height,x1=-1,y1=-1;
+  for(let y=0;y<c.height;y++){ for(let xx=0;xx<c.width;xx++){ const i=(y*c.width+xx)*4; const a=d[i+3];
+    if(a<20) continue; if(d[i]>=UMBRAL&&d[i+1]>=UMBRAL&&d[i+2]>=UMBRAL) continue;
+    if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<0){ return {c, x0:0,y0:0,w:c.width,h:c.height}; }
+  return {c, x0, y0, w:x1-x0+1, h:y1-y0+1};
+}
+async function procesar(item){
+  const li=linea(item.dest+' …');
+  try{
+    const im=await cargar(item.src); const r=recortar(im);
+    const s=Math.min(CW/r.w, CH/r.h); const w=Math.round(r.w*s), h=Math.round(r.h*s);
+    const out=document.createElement('canvas'); out.width=W; out.height=H; const o=out.getContext('2d');
+    o.fillStyle='#fff'; o.fillRect(0,0,W,H); o.imageSmoothingQuality='high';
+    o.drawImage(r.c, r.x0, r.y0, r.w, r.h, Math.round((W-w)/2), Math.round((H-h)/2), w, h);
+    const blob=await new Promise(res=>out.toBlob(res,'image/webp',0.86));
+    const resp=await fetch('/__guardar/'+item.dest,{method:'POST',body:blob});
+    if(!resp.ok) throw new Error('guardar '+resp.status);
+    li.textContent=item.dest+' ✔ '+Math.round(blob.size/1024)+' KB ('+r.w+'×'+r.h+' recorte)'; li.className='ok';
+  }catch(e){ li.textContent=item.dest+' ✖ '+e.message; li.className='err'; }
+}
+(async()=>{
+  const lista=await (await fetch('../img/_tmp-dita/lista.json?v='+Date.now())).json();
+  for(const it of lista) await procesar(it);
+  linea('FIN '+lista.length, 'ok'); document.title='FIN';
+})();
+</script></body></html>

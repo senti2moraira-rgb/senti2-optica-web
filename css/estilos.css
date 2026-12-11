@@ -2877,3 +2877,64 @@ h2 em {
   .navidad__rejilla { grid-template-columns: 1fr; }
   .navidad__gafas { max-width: 260px; order: -1; }
 }
+
+/* NAVIDAD LUJO (temporal): banner oscuro con dorado para clientes de lujo */
+.navidad-lujo {
+  background: #141414;
+  color: var(--blanco);
+  padding: var(--espacio-xl) 0;
+  border-top: 1px solid #c9a95c;
+  border-bottom: 1px solid #c9a95c;
+}
+.navidad-lujo__rejilla {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: var(--espacio-l);
+}
+.navidad-lujo .antetitulo { color: #d4b36a; }
+.navidad-lujo h2 {
+  color: var(--blanco);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  margin: 0 0 var(--espacio-s);
+}
+.navidad-lujo h2 em { font-style: italic; color: #d4b36a; }
+.navidad-lujo p { max-width: 54ch; font-size: 1.1rem; color: #cfcfcf; }
+.navidad-lujo .botones { margin-top: var(--espacio-m); }
+.navidad-lujo__boton { background: #d4b36a; color: #141414; }
+.navidad-lujo__boton:hover { background: #e3c97f; }
+.navidad-lujo .boton--borde-claro { border-color: var(--blanco); color: var(--blanco); }
+.navidad-lujo .boton--borde-claro:hover { background: var(--blanco); color: #141414; }
+.navidad-lujo__gafas {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-s);
+}
+.navidad-lujo__gafas li {
+  background: #f7f6f3;
+  border-radius: var(--radio);
+  padding: 10px 10px 12px;
+  text-align: center;
+  color: #141414;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.navidad-lujo__gafas li:nth-child(2) { transform: translateY(18px); }
+.navidad-lujo__gafas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  margin-bottom: 6px;
+}
+@media (max-width: 900px) {
+  .navidad-lujo__rejilla { grid-template-columns: 1fr; }
+  .navidad-lujo__gafas li:nth-child(2) { transform: none; }
+}
