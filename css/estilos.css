@@ -2938,3 +2938,11 @@ h2 em {
   .navidad-lujo__rejilla { grid-template-columns: 1fr; }
   .navidad-lujo__gafas li:nth-child(2) { transform: none; }
 }
+
+/* Bloque Vuarnet (variante azul alpino del bloque de lujo) */
+.navidad-lujo--vuarnet { background: radial-gradient(ellipse 120% 70% at 50% 0%, #24405e 0%, #13263a 55%, #0f1d2c 100%); border-top: 1px solid #2f4c6b; border-bottom: 1px solid #2f4c6b; }
+.navidad-lujo--vuarnet .antetitulo { color: #9cc3ea; }
+.navidad-lujo--vuarnet h2 em { color: #9cc3ea; }
+.navidad-lujo--vuarnet .navidad-lujo__boton { background: #9cc3ea; color: #0f1d2c; }
+.navidad-lujo--vuarnet .navidad-lujo__boton:hover { background: #b9d6f1; }
+.navidad-lujo--vuarnet .navidad-lujo__gafas li { background: #f6f7f9; }
