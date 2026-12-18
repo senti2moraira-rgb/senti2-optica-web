@@ -2946,3 +2946,21 @@ h2 em {
 .navidad-lujo--vuarnet .navidad-lujo__boton { background: #9cc3ea; color: #0f1d2c; }
 .navidad-lujo--vuarnet .navidad-lujo__boton:hover { background: #b9d6f1; }
 .navidad-lujo--vuarnet .navidad-lujo__gafas li { background: #f6f7f9; }
+
+/* Bloque Vale regalo (Navidad) */
+.regalo { position: relative; overflow: hidden; color: var(--blanco); text-align: center; padding: var(--espacio-xl) 0;
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, #145a30 0%, #0b2d1f 55%, #07221a 100%); border-top: 1px solid #1f4a35; border-bottom: 1px solid #1f4a35; }
+.regalo__copo { position: absolute; color: #c9a24a; opacity: .7; font-size: 1.1rem; pointer-events: none; user-select: none; }
+.regalo .antetitulo { color: #e6c777; }
+.regalo h2 { color: var(--blanco); margin-bottom: var(--espacio-s); font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.05; }
+.regalo h2 em { font-style: italic; color: #e6c777; }
+.regalo p { max-width: 58ch; margin: 0 auto; font-size: 1.1rem; color: #dfe9e2; }
+.regalo .botones { justify-content: center; margin-top: var(--espacio-m); }
+.regalo__boton { background: #e6c777; color: #07221a; }
+.regalo__boton:hover { background: #f1d78f; }
+.regalo .boton--borde-claro { border-color: var(--blanco); color: var(--blanco); }
+.regalo .boton--borde-claro:hover { background: var(--blanco); color: #07221a; }
+.regalo__vale { margin: var(--espacio-l) auto 0; max-width: 880px; }
+.regalo__vale img { display: block; width: 100%; height: auto; }
+.regalo__nota { margin-top: var(--espacio-s); font-size: .95rem; color: #b9c9bf; }
+@media (max-width: 900px) { .regalo { padding: var(--espacio-l) 0; } .regalo__vale { margin-top: var(--espacio-m); } .regalo__copo { display: none; } }
