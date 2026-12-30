@@ -379,16 +379,16 @@ if ('IntersectionObserver' in window && !menosMovimiento) {
 
 // ---------- 8. INDICADOR "ABIERTO AHORA / CERRADO" ----------
 // Horario: día de la semana (0 = domingo … 6 = sábado) → [abre, cierra]
-// en minutos desde medianoche. 10:00 = 600, 19:00 = 1140, 14:00 = 840.
+// en minutos desde medianoche. 10:00 = 600, 14:00 = 840, 16:00 = 960, 19:00 = 1140.
 // Es el mismo horario que aparece en vuestra ficha de Google.
 // Si un día tiene horario partido, añade otro tramo: [[600, 840], [1020, 1140]]
 const HORARIO = {
   0: [],              // domingo: cerrado
-  1: [[600, 1140]],   // lunes 10:00–19:00
-  2: [[600, 1140]],
-  3: [[600, 1140]],
-  4: [[600, 1140]],
-  5: [[600, 1140]],   // viernes
+  1: [[600, 840], [960, 1140]],   // lunes 10:00–14:00 y 16:00–19:00
+  2: [[600, 840], [960, 1140]],
+  3: [[600, 840], [960, 1140]],
+  4: [[600, 840], [960, 1140]],
+  5: [[600, 840], [960, 1140]],   // viernes
   6: [[600, 840]]     // sábado 10:00–14:00
 };
 // Festivos (año-mes-día) en los que la tienda cierra. Añade los vuestros.
