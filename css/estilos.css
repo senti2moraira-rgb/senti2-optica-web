@@ -2861,6 +2861,17 @@ h2 em {
 .navidad .boton--claro:hover { background: var(--turquesa); }
 .navidad .boton--borde-claro { border-color: var(--carbon); color: var(--carbon); }
 .navidad .boton--borde-claro:hover { background: var(--carbon); color: var(--blanco); }
+.ano-nuevo__tarjeta {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  justify-self: center;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(10, 43, 40, 0.25);
+}
+@media (max-width: 900px) {
+  .ano-nuevo__tarjeta { max-width: 300px; order: -1; }
+}
 .navidad__gafas {
   width: 100%;
   max-width: 420px;
